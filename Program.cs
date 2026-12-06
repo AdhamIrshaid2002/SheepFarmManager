@@ -46,4 +46,34 @@ app.MapControllerRoute(
 await IdentitySeeder.SeedAsync(app.Services);
 
 
+
+
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider
+        .GetRequiredService<ApplicationDbContext>();
+
+    string[] barnNames =
+    {
+        "A", "B", "C", "D", "E",
+        "F", "G", "H", "J", "K"
+    };
+
+    foreach (var name in barnNames)
+    {
+        if (!db.Set<sheep.Models.Barn>()
+            .Any(b => b.Name == name))
+        {
+            db.Set<sheep.Models.Barn>().Add(
+                new sheep.Models.Barn
+                {
+                    Name = name
+                });
+        }
+    }
+
+    db.SaveChanges();
+}
+
 app.Run();

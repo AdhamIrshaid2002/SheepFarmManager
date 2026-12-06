@@ -39,7 +39,8 @@ namespace sheep.Services
 
             // حساب المدير الأول - للتطوير المحلي
             string email = "admin@sheepfarm.local";
-            string password = "ChangeMe123!";
+            string password = Environment.GetEnvironmentVariable("SEED_ADMIN_PASSWORD")
+     ?? throw new InvalidOperationException("Admin password is not configured");
 
             var admin = await userManager.FindByEmailAsync(email);
 
