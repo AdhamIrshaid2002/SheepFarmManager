@@ -1,0 +1,189 @@
+﻿@model IEnumerable<sheep.Models.PregnancySheepViewModel>
+
+@{
+    ViewData["Title"] = "متابعة الحمل والولادة";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <h2>متابعة الحمل والولادة</h2>
+
+       
+    </div>
+    
+    <li class="nav-item">
+        <a class="sidebar-link"
+           asp-controller="Sheep"
+           asp-action="Birth">
+            <i class="bi bi-plus-circle"></i>
+            تسجيل ولادة جديدة
+        </a>
+    </li>
+    
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="alert alert-info">
+        يتم حساب موعد لقاح تثبيت الحمل بعد 90 يومًا،
+        وموعد الولادة المتوقع بعد 150 يومًا من بداية الحمل.
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover align-middle text-center">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>الرقم التعريفي</th>
+                        <th>اسم الخروف</th>
+                        <th>حالة الحمل</th>
+                        <th>بداية الحمل</th>
+                        <th>موعد اللقاح</th>
+                        <th>المتبقي للقاح</th>
+                        <th>موعد الولادة المتوقع</th>
+                        <th>المتبقي للولادة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.TagNumber</td>
+
+                            <td>
+                                @(string.IsNullOrWhiteSpace(item.Name)
+                                    ? "—"
+                                    : item.Name)
+                            </td>
+
+                            <td>
+                                @if (item.IsPregnant)
+                                {
+                                    <span class="badge bg-success">
+                                        حامل
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        غير حامل
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                @(item.PregnancyStartDate?.ToString("yyyy-MM-dd") ?? "—")
+                            </td>
+
+                            <td>
+                                @(item.ExpectedVaccineDate?.ToString("yyyy-MM-dd") ?? "—")
+                            </td>
+
+                            <td>
+                                @if (item.VaccineDaysRemaining.HasValue)
+                                {
+                                    if (item.VaccineDaysRemaining.Value > 0)
+                                    {
+                                        <span class="badge bg-info text-dark">
+                                            متبقي @item.VaccineDaysRemaining يوم
+                                        </span>
+                                    }
+                                    else if (item.VaccineDaysRemaining.Value == 0)
+                                    {
+                                        <span class="badge bg-warning text-dark">
+                                            موعد اللقاح اليوم
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">
+                                            متأخر @Math.Abs(item.VaccineDaysRemaining.Value) يوم
+                                        </span>
+                                    }
+                                }
+                                else
+                                {
+                                    <span>—</span>
+                                }
+                            </td>
+
+                            <td>
+                                @(item.ExpectedBirthDate?.ToString("yyyy-MM-dd") ?? "—")
+                            </td>
+
+                            <td>
+                                @if (item.DaysRemaining.HasValue)
+                                {
+                                    if (item.DaysRemaining.Value > 0)
+                                    {
+                                        <span class="badge bg-primary">
+                                            متبقي @item.DaysRemaining يوم
+                                        </span>
+                                    }
+                                    else if (item.DaysRemaining.Value == 0)
+                                    {
+                                        <span class="badge bg-warning text-dark">
+                                            موعد الولادة المتوقع اليوم
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">
+                                            تجاوز الموعد بـ @Math.Abs(item.DaysRemaining.Value) يوم
+                                        </span>
+                                    }
+                                }
+                                else
+                                {
+                                    <span>—</span>
+                                }
+                            </td>
+
+                            <td>
+                                <a asp-controller="Pregnancy"
+                                   asp-action="Edit"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-sm btn-primary">
+                                    تسجيل / تعديل الحمل
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            لا توجد أغنام مسجلة في هذا البركس حتى الآن.
+        </div>
+    }
+
+    
+    <div class="mt-3">
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            العودة إلى لوحة التحكم
+        </a>
+    </div>
+
+</div>

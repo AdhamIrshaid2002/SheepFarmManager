@@ -1,0 +1,45 @@
+﻿@model sheep.Models.FarmExpense
+
+@{
+    ViewData["Title"] = "حذف المصروف";
+}
+
+<div class="container mt-4" dir="rtl">
+    <h2>حذف المصروف</h2>
+
+    <div class="alert alert-warning">
+        هل أنت متأكد من حذف هذا المصروف؟ لا يمكن التراجع عن الحذف.
+    </div>
+
+    <dl class="row">
+        <dt class="col-sm-3">نوع المصروف</dt>
+        <dd class="col-sm-9">@Model.Category</dd>
+
+        <dt class="col-sm-3">العنوان</dt>
+        <dd class="col-sm-9">@Model.Title</dd>
+
+        <dt class="col-sm-3">رقم الفاتورة</dt>
+        <dd class="col-sm-9">@Model.InvoiceNumber</dd>
+
+        <dt class="col-sm-3">قيمة الفاتورة</dt>
+        <dd class="col-sm-9">@Model.Amount.ToString("N2")</dd>
+
+        <dt class="col-sm-3">المبلغ المدفوع</dt>
+        <dd class="col-sm-9">@Model.PaidAmount.ToString("N2")</dd>
+
+        <dt class="col-sm-3">المبلغ المتبقي</dt>
+        <dd class="col-sm-9">@Model.RemainingAmount.ToString("N2")</dd>
+    </dl>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+
+        <button type="submit" class="btn btn-danger">
+            تأكيد الحذف
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            إلغاء
+        </a>
+    </form>
+</div>

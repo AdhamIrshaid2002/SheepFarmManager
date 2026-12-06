@@ -1,0 +1,225 @@
+﻿@model sheep.Models.Sale
+
+@{
+    ViewData["Title"] = "تسجيل مبيعة";
+}
+
+<div class="container mt-4" dir="rtl">
+    <h2 class="mb-4">تسجيل مبيعة جديدة</h2>
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="All"
+             class="text-danger mb-3"></div>
+
+        <div class="row g-3">
+
+            <!-- رقم الفاتورة -->
+            <div class="col-md-6">
+                <label asp-for="InvoiceNumber" class="form-label"></label>
+                <input asp-for="InvoiceNumber"
+                       class="form-control"
+                       placeholder="يُنشأ رقم الفاتورة تلقائيًا" />
+            </div>
+
+            <!-- اسم الزبون -->
+            <div class="col-md-6">
+                <label asp-for="CustomerName" class="form-label"></label>
+                <input asp-for="CustomerName" class="form-control" />
+                <span asp-validation-for="CustomerName"
+                      class="text-danger"></span>
+            </div>
+
+            <!-- هاتف الزبون -->
+            <div class="col-md-6">
+                <label asp-for="CustomerPhone" class="form-label"></label>
+                <input asp-for="CustomerPhone" class="form-control" />
+                <span asp-validation-for="CustomerPhone"
+                      class="text-danger"></span>
+            </div>
+
+            <!-- اختيار البركس -->
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="col-md-6">
+                    <label asp-for="BarnId" class="form-label">
+                        البركس
+                    </label>
+
+                    <select asp-for="BarnId"
+                            asp-items="ViewBag.Barns"
+                            class="form-select"
+                            id="BarnId">
+                        <option value="">-- اختر البركس --</option>
+                    </select>
+
+                    <span asp-validation-for="BarnId"
+                          class="text-danger"></span>
+                </div>
+            }
+            else
+            {
+                <input type="hidden"
+                       asp-for="BarnId"
+                       value="@ViewBag.BarnId" />
+            }
+
+            <!-- نوع المبيعة -->
+            <div class="col-12">
+                <label class="form-label">نوع المبيعة</label>
+
+                <select id="saleType" class="form-select">
+                    <option value="sheep">بيع خروف مسجّل</option>
+                    <option value="other">مبيعة أخرى</option>
+                </select>
+
+                <small class="text-muted">
+                    اختر خروفًا مسجّلًا أو سجّل مبيعة عادية.
+                </small>
+            </div>
+
+            <!-- اختيار الخروف -->
+            <div class="col-12" id="sheepSection">
+                <label class="form-label">الخروف المراد بيعه</label>
+
+                <select name="sheepId"
+                        id="sheepId"
+                        class="form-select">
+                    <option value="">-- اختر الخروف --</option>
+
+                    @if (ViewBag.SheepList != null)
+                    {
+                        foreach (var sheep in
+                            (IEnumerable<SelectListItem>)ViewBag.SheepList)
+                        {
+                            <option value="@sheep.Value">
+                                @sheep.Text
+                            </option>
+                        }
+                    }
+                </select>
+
+                <small class="text-muted">
+                    تظهر هنا الخراف غير المباعة فقط.
+                </small>
+            </div>
+
+            <!-- وصف المبيعة العادية -->
+            <div class="col-md-6" id="descriptionSection">
+                <label class="form-label">
+                    وصف المبيعة أو المنتج
+                </label>
+
+                <input name="itemDescription"
+                       id="itemDescription"
+                       class="form-control"
+                       placeholder="مثال: حليب غنم" />
+            </div>
+
+            <!-- الكمية -->
+            <div class="col-md-3">
+                <label class="form-label">الكمية</label>
+
+                <input name="quantity"
+                       id="quantity"
+                       type="number"
+                       min="0.01"
+                       step="0.01"
+                       class="form-control"
+                       value="1"
+                       required />
+            </div>
+
+            <!-- سعر الوحدة -->
+            <div class="col-md-3">
+                <label class="form-label">سعر الوحدة (شيكل)</label>
+
+                <input name="unitPrice"
+                       id="unitPrice"
+                       type="number"
+                       min="0"
+                       step="0.01"
+                       class="form-control"
+                       value="0"
+                       required />
+            </div>
+
+            <!-- ملاحظات -->
+            <div class="col-12">
+                <label asp-for="Notes" class="form-label"></label>
+
+                <textarea asp-for="Notes"
+                          class="form-control"
+                          rows="3"></textarea>
+
+                <span asp-validation-for="Notes"
+                      class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- الأزرار -->
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success">
+                حفظ المبيعة
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                إلغاء
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const saleType = document.getElementById("saleType");
+        const sheepSection = document.getElementById("sheepSection");
+        const descriptionSection =
+            document.getElementById("descriptionSection");
+
+        const sheepId = document.getElementById("sheepId");
+        const description =
+            document.getElementById("itemDescription");
+        const quantity = document.getElementById("quantity");
+
+        function updateSaleForm() {
+            const isSheepSale = saleType.value === "sheep";
+
+            sheepSection.style.display =
+                isSheepSale ? "block" : "none";
+
+            descriptionSection.style.display =
+                isSheepSale ? "none" : "block";
+
+            sheepId.disabled = !isSheepSale;
+            sheepId.required = isSheepSale;
+
+            description.disabled = isSheepSale;
+            description.required = !isSheepSale;
+
+            if (isSheepSale) {
+                quantity.value = "1";
+                quantity.readOnly = true;
+            } else {
+                quantity.readOnly = false;
+
+                if (quantity.value === "1") {
+                    quantity.value = "1";
+                }
+            }
+        }
+
+        saleType.addEventListener("change", updateSaleForm);
+
+        sheepId.addEventListener("change", function() {
+            if (sheepId.value !== "") {
+                quantity.value = "1";
+            }
+        });
+
+        updateSaleForm();
+    </script>
+}

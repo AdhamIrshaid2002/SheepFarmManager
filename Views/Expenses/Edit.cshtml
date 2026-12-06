@@ -1,0 +1,155 @@
+﻿@model sheep.Models.FarmExpense
+
+@{
+    ViewData["Title"] = "تعديل المصروف";
+}
+
+<div class="container mt-4" dir="rtl">
+    <h2>تعديل المصروف أو الفاتورة</h2>
+    <hr />
+
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="Id" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3"></div>
+
+        <!-- البركس المرتبط بالفاتورة -->
+        <div class="mb-3">
+            <label class="form-label">البركس المرتبط بالفاتورة</label>
+
+            <input type="text"
+                   class="form-control"
+                   value="@(Model.Barn?.Name ?? "مصروف عام (بدون بركس)")"
+                   readonly />
+        </div>
+
+        <!-- نوع المصروف -->
+        <div class="mb-3">
+            <label asp-for="Category" class="form-label"></label>
+
+            <select asp-for="Category" class="form-select">
+                <option value="">-- اختر النوع --</option>
+                <option value="كهرباء">كهرباء</option>
+                <option value="ماء">ماء</option>
+                <option value="أعلاف">أعلاف</option>
+                <option value="أدوية">أدوية</option>
+                <option value="أجور">أجور</option>
+                <option value="صيانة">صيانة</option>
+                <option value="أخرى">أخرى</option>
+            </select>
+
+            <span asp-validation-for="Category"
+                  class="text-danger"></span>
+        </div>
+
+        <!-- عنوان المصروف -->
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+
+            <span asp-validation-for="Title"
+                  class="text-danger"></span>
+        </div>
+
+        <!-- المورد -->
+        <div class="mb-3">
+            <label asp-for="Supplier" class="form-label"></label>
+            <input asp-for="Supplier" class="form-control" />
+
+            <span asp-validation-for="Supplier"
+                  class="text-danger"></span>
+        </div>
+
+        <!-- رقم الفاتورة -->
+        <div class="mb-3">
+            <label asp-for="InvoiceNumber" class="form-label"></label>
+            <input asp-for="InvoiceNumber" class="form-control" />
+
+            <span asp-validation-for="InvoiceNumber"
+                  class="text-danger"></span>
+        </div>
+
+        <!-- قيمة الفاتورة -->
+        <div class="mb-3">
+            <label asp-for="Amount" class="form-label"></label>
+
+            <input asp-for="Amount"
+                   type="number"
+                   step="0.01"
+                   min="0.01"
+                   class="form-control" />
+
+            <span asp-validation-for="Amount"
+                  class="text-danger"></span>
+        </div>
+
+        <!-- المبلغ المدفوع -->
+        <div class="mb-3">
+            <label asp-for="PaidAmount" class="form-label"></label>
+
+            <input asp-for="PaidAmount"
+                   type="number"
+                   step="0.01"
+                   min="0"
+                   class="form-control" />
+
+            <span asp-validation-for="PaidAmount"
+                  class="text-danger"></span>
+        </div>
+
+        <!-- تاريخ الفاتورة -->
+        <div class="mb-3">
+            <label asp-for="ExpenseDate" class="form-label"></label>
+
+            <input asp-for="ExpenseDate"
+                   type="date"
+                   class="form-control" />
+
+            <span asp-validation-for="ExpenseDate"
+                  class="text-danger"></span>
+        </div>
+
+        <!-- تاريخ الاستحقاق -->
+        <div class="mb-3">
+            <label asp-for="DueDate" class="form-label"></label>
+
+            <input asp-for="DueDate"
+                   type="date"
+                   class="form-control" />
+
+            <span asp-validation-for="DueDate"
+                  class="text-danger"></span>
+        </div>
+
+        <!-- الملاحظات -->
+        <div class="mb-3">
+            <label asp-for="Notes" class="form-label"></label>
+
+            <textarea asp-for="Notes"
+                      class="form-control"
+                      rows="3"></textarea>
+
+            <span asp-validation-for="Notes"
+                  class="text-danger"></span>
+        </div>
+
+        <!-- الأزرار -->
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-save"></i>
+            حفظ التعديلات
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            رجوع
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

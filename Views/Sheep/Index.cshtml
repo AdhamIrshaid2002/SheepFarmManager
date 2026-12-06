@@ -1,0 +1,124 @@
+﻿@model IEnumerable<sheep.Models.Sheep>
+
+@{
+    ViewData["Title"] = "قائمة الأغنام";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h2>قائمة الأغنام</h2>
+
+        <a asp-controller="Sheep"
+           asp-action="Create"
+           class="btn btn-success">
+            إضافة خروف جديد
+        </a>
+
+       
+
+       
+
+    
+
+
+
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="إغلاق"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover align-middle text-center">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>الرقم التعريفي</th>
+                    <th>الاسم</th>
+                    <th>الجنس</th>
+                    <th>الحالة الصحية</th>
+                    <th>حالة الحمل</th>
+                    <th>سعر الشراء</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.TagNumber</td>
+
+                            <td>@(item.Name ?? "—")</td>
+
+                            <td>@item.Gender</td>
+
+                            <td>@item.HealthStatus</td>
+
+                            <td>
+                                @if (item.IsPregnant)
+                                {
+                                    <span class="badge bg-success">حامل</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">غير حامل</span>
+                                }
+                            </td>
+
+                            <td>@item.PurchasePrice.ToString("N2")</td>
+
+                            <td>
+                                <div class="d-flex justify-content-center gap-2 flex-wrap">
+
+                                    <a asp-controller="Sheep"
+                                       asp-action="Edit"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-primary">
+                                        تعديل
+                                    </a>
+
+                                    <a asp-controller="Sheep"
+                                       asp-action="Delete"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-danger">
+                                        حذف
+                                    </a>
+
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center py-4">
+                            لا توجد أغنام مسجلة في بركسك حتى الآن.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+
+
+</div>

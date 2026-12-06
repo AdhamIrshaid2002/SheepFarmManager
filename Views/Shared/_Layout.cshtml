@@ -1,0 +1,551 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using sheep.Data
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    Layout = null;
+
+    var isLoginPage =
+        ViewContext.RouteData.Values["controller"]?.ToString() == "Account"
+        && ViewContext.RouteData.Values["action"]?.ToString() == "Login";
+
+    var currentUser = await UserManager.GetUserAsync(User);
+
+    var displayName = currentUser?.FullName;
+
+    if (string.IsNullOrWhiteSpace(displayName))
+    {
+        displayName = User.Identity?.Name ?? "المستخدم";
+    }
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - إدارة أغنامي</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" />
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <style>
+            .menu1-icon {
+                width: 70px;
+                height: 70px;
+                object-fit: cover;
+                border-radius: 50%;
+                vertical-align: middle;
+                flex-shrink: 0;
+            }
+
+            :root {
+                --primary-green: #285943;
+                --dark-green: #19412f;
+                --light-green: #e8f0e7;
+                --cream: #F3EBDD;
+                --white: #ffffff;
+                --text-color: #26382e;
+                --border-color: #e0e6dc;
+            }
+
+
+            * {
+                box-sizing: border-box;
+            }
+
+           
+            body {
+                margin: 0;
+                min-height: 100vh;
+                background-color: var(--cream);
+                color: var(--text-color);
+                font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            }
+
+            .main-content {
+                flex: 1;
+                width: 100%;
+                padding: 25px;
+                background-color: var(--cream);
+            }
+
+            .page-container {
+                width: 100%;
+                max-width: 1500px;
+                margin: 0 auto;
+                background-color: transparent;
+            }
+
+
+            a {
+                text-decoration: none;
+            }
+
+            .app-layout {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+            /* الترويسة العلوية */
+            .topbar {
+                min-height: 72px;
+                background: var(--primary-green);
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 15px;
+                padding: 12px 24px;
+                box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+                position: relative;
+                z-index: 1000;
+            }
+
+            .topbar-right,
+            .topbar-left {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
+
+            .brand {
+                color: white;
+                font-size: 21px;
+                font-weight: 700;
+                white-space: nowrap;
+            }
+
+                .brand:hover {
+                    color: #e5f0df;
+                }
+
+            .menu-toggle,
+            .home-button {
+                width: 42px;
+                height: 42px;
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                border-radius: 10px;
+                background: rgba(255, 255, 255, 0.1);
+                color: white;
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+                cursor: pointer;
+                font-size: 21px;
+            }
+
+                .menu-toggle:hover,
+                .home-button:hover {
+                    background: rgba(255, 255, 255, 0.2);
+                    color: white;
+                }
+
+            .search-form {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+            }
+
+                .search-form input {
+                    width: 190px;
+                    height: 40px;
+                    border: none;
+                    border-radius: 9px;
+                    padding: 8px 12px;
+                    outline: none;
+                }
+
+            .search-button {
+                height: 40px;
+                width: 42px;
+                border: none;
+                border-radius: 9px;
+                background: #e8f0e7;
+                color: var(--dark-green);
+                cursor: pointer;
+            }
+
+            .user-label {
+                color: white;
+                font-size: 14px;
+                white-space: nowrap;
+            }
+
+            /* القائمة الجانبية */
+            .sidebar {
+                display: none;
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                right: auto;
+                left: 0;
+                width: 260px;
+                max-width: 85vw;
+                overflow-y: auto;
+                background: var(--white);
+                border-right: 1px solid var(--border-color);
+                box-shadow: 5px 0 25px rgba(0, 0, 0, 0.12);
+                z-index: 1200;
+                flex-direction: column;
+                padding: 22px 15px;
+            }
+
+                .sidebar.open {
+                    display: flex;
+                }
+
+            .sidebar-title {
+                color: var(--primary-green);
+                font-size: 21px;
+                font-weight: 700;
+                text-align: center;
+                padding: 12px 8px 22px;
+                border-bottom: 1px solid var(--border-color);
+                margin-bottom: 15px;
+            }
+
+           
+            .sidebar-link {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                color: #ffffff;
+                background: #285943;
+                padding: 12px 14px;
+                border-radius: 10px;
+                margin-bottom: 7px;
+                transition: background 0.2s, color 0.2s;
+            }
+
+                .sidebar-link i {
+                    font-size: 18px;
+                    width: 23px;
+                    text-align: center;
+                }
+
+                .sidebar-link:hover {
+                    background: #19412f;
+                    color: #ffffff;
+                }
+
+
+            .sidebar-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.35);
+                z-index: 1100;
+            }
+
+                .sidebar-overlay.open {
+                    display: block;
+                }
+
+            /* محتوى الصفحة */
+            .main-content {
+                flex: 1;
+                width: 100%;
+                padding: 25px;
+            }
+
+            .page-container {
+                width: 100%;
+                max-width: 1500px;
+                margin: 0 auto;
+            }
+
+            .card {
+                border: 1px solid var(--border-color);
+                border-radius: 14px;
+                box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+            }
+
+            .btn-success {
+                background: var(--primary-green);
+                border-color: var(--primary-green);
+            }
+
+                .btn-success:hover {
+                    background: var(--dark-green);
+                    border-color: var(--dark-green);
+                }
+
+            /* الشريط السفلي */
+            .app-footer {
+                background: var(--primary-green);
+                color: white;
+                padding: 14px 20px;
+                text-align: center;
+                font-size: 13px;
+            }
+
+                .app-footer p {
+                    margin: 0;
+                }
+
+            @@media (max-width: 768px) {
+                .topbar {
+                    padding: 10px 12px;
+                    gap: 8px;
+                    flex-wrap: wrap;
+                }
+
+                .brand {
+                    font-size: 17px;
+                }
+
+                .topbar-right,
+                .topbar-left {
+                    gap: 8px;
+                }
+
+                .search-form input {
+                    width: 120px;
+                }
+
+                .user-label {
+                    display: none;
+                }
+
+                .main-content {
+                    padding: 15px 10px;
+                }
+
+                
+                
+            }
+
+            @@media (max-width: 420px) {
+                .search-form {
+                    display: none;
+                }
+            }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+
+        @* إخفاء الترويسة في صفحة تسجيل الدخول فقط *@
+        @if (!isLoginPage)
+        {
+            <header class="topbar">
+                <div class="topbar-right">
+                    <button type="button"
+                            class="menu-toggle"
+                            id="menuToggle"
+                            aria-label="فتح القائمة"
+                            title="القائمة">
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="brand">
+                        <img src="~/images/sheeps-logo.png"
+                             alt="الأغنام"
+                             class="menu1-icon" />
+                        GHANAM | غَنَم
+                    </a>
+                </div>
+
+                <div class="topbar-left">
+                    <form asp-controller="Sheep"
+                          asp-action="Index"
+                          method="get"
+                          class="search-form">
+                        <input type="search"
+                               name="search"
+                               placeholder="ابحث هنا..."
+                               aria-label="بحث" />
+
+                        <button type="submit"
+                                class="search-button"
+                                title="بحث">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </form>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="home-button"
+                       title="الرئيسية">
+                        <i class="bi bi-house"></i>
+                    </a>
+
+                    <a asp-controller="Alerts"
+                       asp-action="Index"
+                       class="home-button notification-button"
+                       title="التنبيهات"
+                       aria-label="التنبيهات">
+                        <i class="bi bi-bell"></i>
+                    </a>
+
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <span class="user-label">
+                            <i class="bi bi-person-circle"></i>
+                            أهلاً، @displayName
+                        </span>
+                    }
+                </div>
+            </header>
+        }
+
+        @* القائمة الجانبية تبقى كما هي في بقية الصفحات *@
+        @if (!isLoginPage)
+        {
+            <aside class="sidebar" id="mainSidebar">
+                <div class="sidebar-title">
+                    <img src="~/images/sheeps-logo.png"
+                         alt="الأغنام"
+                         class="menu1-icon" />
+                    GHANAM | غَنَم
+                </div>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="sidebar-link">
+                    <i class="bi bi-house-door"></i>
+                    الرئيسية
+                </a>
+
+                <a asp-controller="Sheep"
+                   asp-action="Index"
+                   class="sidebar-link">
+                    <i class="bi bi-list-ul"></i>
+                    إدارة الأغنام
+                </a>
+
+                <a asp-controller="Pregnancy"
+                   asp-action="Index"
+                   class="sidebar-link">
+                    <i class="bi bi-heart-pulse"></i>
+                    متابعة الحمل والولادة
+                </a>
+                
+                <li class="sidebar-link">
+                    <a class="nav-link"
+                       asp-controller="Sheep"
+                       asp-action="Birth">
+                        <i class="bi bi-plus-circle"></i>
+                        تسجيل ولادة جديدة
+                    </a>
+                </li>
+                
+
+                <a asp-controller="Vaccinations"
+                   asp-action="Index"
+                   class="sidebar-link">
+                    <i class="bi bi-capsule"></i>
+                    التطعيمات والعلاجات
+                </a>
+
+                <a asp-controller="Financial"
+                   asp-action="Index"
+                   class="sidebar-link">
+                    <i class="bi bi-cash-stack"></i>
+                    الإدارة المالية
+                </a>
+
+                <a asp-controller="Sales"
+                   asp-action="Index"
+                   class="sidebar-link">
+                    <i class="bi bi-cart-check"></i>
+                    المبيعات
+                </a>
+
+                <a asp-controller="Expenses"
+                   asp-action="Index"
+                   class="sidebar-link">
+                    <i class="bi bi-wallet2"></i>
+                    المصروفات
+                </a>
+
+                <a asp-controller="Alerts"
+                   asp-action="Index"
+                   class="sidebar-link">
+                    <i class="bi bi-bell"></i>
+                    التنبيهات
+                </a>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Employees"
+                       asp-action="Index"
+                       class="sidebar-link">
+                        <i class="bi bi-people"></i>
+                        إدارة الموظفين
+                    </a>
+                }
+            </aside>
+
+            <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        }
+
+        <main class="main-content">
+            <div class="page-container">
+                @RenderBody()
+            </div>
+        </main>
+
+        @if (!isLoginPage)
+        {
+           
+        }
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                const menuToggle = document.getElementById("menuToggle");
+                const sidebar = document.getElementById("mainSidebar");
+                const overlay = document.getElementById("sidebarOverlay");
+
+                if (!menuToggle || !sidebar || !overlay) {
+                    return;
+                }
+
+                function openSidebar() {
+                    sidebar.classList.add("open");
+                    overlay.classList.add("open");
+                }
+
+                function closeSidebar() {
+                    sidebar.classList.remove("open");
+                    overlay.classList.remove("open");
+                }
+
+                menuToggle.addEventListener("click", function() {
+                    if (sidebar.classList.contains("open")) {
+                        closeSidebar();
+                    } else {
+                        openSidebar();
+                    }
+                });
+
+                overlay.addEventListener("click", closeSidebar);
+
+                document.addEventListener("keydown", function(event) {
+                    if (event.key === "Escape") {
+                        closeSidebar();
+                    }
+                });
+
+                sidebar.querySelectorAll("a").forEach(function(link) {
+                    link.addEventListener("click", closeSidebar);
+                });
+            });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

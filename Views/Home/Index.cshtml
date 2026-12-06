@@ -1,0 +1,347 @@
+﻿
+@{
+    ViewData["Title"] = "الرئيسية";
+}
+
+<style>
+
+    .welcome-banner {
+        position: relative;
+        width: calc(100% - 70px);
+        max-width: 1400px;
+        min-height: 350px;
+        margin: 25px auto;
+        padding: 40px 5%;
+        box-sizing: border-box;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        background-color: #355e3b;
+        border-radius: 24px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .welcome-banner-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        border-radius: inherit;
+    }
+
+    .welcome-banner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient( to left, rgba(15, 40, 20, 0.88), rgba(15, 40, 20, 0.45), rgba(15, 40, 20, 0.05) );
+        border-radius: inherit;
+    }
+
+    .welcome-banner-content {
+        position: relative;
+        z-index: 1;
+        color: white;
+        max-width: 650px;
+    }
+
+    
+
+
+
+    .dashboard {
+        direction: rtl;
+        color: #263b2e;
+        font-family: Tahoma, Arial, sans-serif;
+    }
+
+        .dashboard .welcome-banner {
+            background: linear-gradient(135deg, #173e2c, #397451);
+            color: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 22px rgba(23, 62, 44, 0.12);
+        }
+
+            .dashboard .welcome-banner h2 {
+                font-size: 30px;
+                font-weight: bold;
+                margin-bottom: 10px;
+            }
+
+            .dashboard .welcome-banner p {
+                margin: 0;
+                color: #e5efe8;
+                font-size: 16px;
+                line-height: 1.8;
+            }
+
+        .dashboard .section-title {
+            font-size: 21px;
+            font-weight: bold;
+            margin: 25px 0 15px;
+        }
+
+        .dashboard .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard .stat-card {
+            min-width: 0;
+            background: #fff;
+            border: 1px solid #e7ece5;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 15px rgba(30, 55, 35, 0.04);
+        }
+
+        .dashboard .stat-label {
+            color: #718075;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .dashboard .stat-number {
+            color: #214e34;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .dashboard .stat-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #edf5ee;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .dashboard .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .dashboard .feature-card {
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            background: #fff;
+            border: 1px solid #e7ece5;
+            border-radius: 17px;
+            padding: 20px;
+            color: #263b2e;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+            .dashboard .feature-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 9px 22px rgba(30, 55, 35, 0.09);
+                color: #214e34;
+            }
+
+        .dashboard .feature-logo {
+            width: 76px;
+            height: 76px;
+            flex-shrink: 0;
+            object-fit: contain;
+            border-radius: 14px;
+            background: #f7f8f2;
+            padding: 6px;
+        }
+
+        .dashboard .feature-card h3 {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0 0 7px;
+        }
+
+        .dashboard .feature-card p {
+            color: #718075;
+            font-size: 14px;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .dashboard .feature-arrow {
+            margin-right: auto;
+            color: #548060;
+            font-size: 23px;
+            flex-shrink: 0;
+        }
+
+        .dashboard .dashboard-note {
+            margin-top: 25px;
+            background: #f0f5ed;
+            border: 1px solid #e0e9dc;
+            padding: 18px;
+            border-radius: 14px;
+            color: #49634e;
+            line-height: 1.8;
+        }
+
+    @@media (max-width: 1100px) {
+        .dashboard .stats-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .dashboard .features-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 500px) {
+        .dashboard .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .dashboard .welcome-banner {
+            padding: 0 !important;
+            overflow: hidden !important;
+            border-radius: 25px !important;
+        }
+
+            .dashboard .welcome-banner h2 {
+                font-size: 24px;
+            }
+
+        .dashboard .feature-card {
+            gap: 12px;
+            padding: 14px;
+        }
+
+        .dashboard .feature-logo {
+            width: 58px;
+            height: 58px;
+        }
+
+        .dashboard .feature-card h3 {
+            font-size: 16px;
+        }
+
+        .dashboard .feature-card p {
+            font-size: 12px;
+        }
+
+        
+    }
+</style>
+
+<div class="dashboard">
+    <section class="welcome-banner">
+        <img src="~/images/pp.jpeg"
+             alt="أغنام المزرعة"
+             class="welcome-banner-image" />
+
+       
+    </section>
+
+    <h3 class="section-title">ملخص المزرعة</h3>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <img src="~/images/pp1.png"
+                     alt="الأغنام"
+                     class="menu1-icon" />
+            </div>
+            <div class="stat-label">إجمالي الأغنام الغير مباعة</div>
+            <div class="stat-number">
+                @(ViewBag.TotalSheep ?? 0)
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <img src="~/images/pp3.png"
+                     alt="الأغنام"
+                     class="menu1-icon" />
+            </div>
+            <div class="stat-label">الأغنام الحوامل</div>
+            <div class="stat-number">
+                @(ViewBag.PregnantSheep ?? 0)
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <img src="~/images/pp2.png"
+                     alt="الأغنام"
+                     class="menu1-icon" />
+            </div>
+            <div class="stat-label">الولادات المتوقعة خلال 14 يومًا</div>
+            <div class="stat-number">
+                @(ViewBag.ExpectedBirths ?? 0)
+            </div>
+        </div>
+    </section>
+
+    <h3 class="section-title">أقسام البرنامج</h3>
+
+    <section class="features-grid">
+        <a asp-controller="Sheep" asp-action="Index"
+           class="feature-card">
+            <img src="~/images/sheep-logo.png"
+                 alt="إدارة الأغنام"
+                 class="feature-logo" />
+            <div>
+                <h3>إدارة الأغنام</h3>
+                <p>عرض الأغنام وتسجيل بياناتها ومتابعة حالتها.</p>
+            </div>
+            <span class="feature-arrow">←</span>
+        </a>
+
+        <a asp-controller="Pregnancy" asp-action="Index"
+           class="feature-card">
+            <img src="~/images/pregnancy-logo.png"
+                 alt="الحمل والولادة"
+                 class="feature-logo" />
+            <div>
+                <h3>الحمل والولادة</h3>
+                <p>متابعة الأغنام الحوامل ومواعيد الولادة المتوقعة.</p>
+            </div>
+            <span class="feature-arrow">←</span>
+        </a>
+
+        <a asp-controller="Vaccinations" asp-action="Index"
+           class="feature-card">
+            <img src="~/images/vaccination-logo.png"
+                 alt="التطعيمات"
+                 class="feature-logo" />
+            <div>
+                <h3>الأدوية والتطعيمات</h3>
+                <p>متابعة سجلات التطعيمات والأدوية.</p>
+            </div>
+            <span class="feature-arrow">←</span>
+        </a>
+
+        <a asp-controller="Financial" asp-action="Index"
+           class="feature-card">
+            <img src="~/images/finance-logo.png"
+                 alt="الإدارة المالية"
+                 class="feature-logo" />
+            <div>
+                <h3>الإدارة المالية</h3>
+                <p>متابعة الحسابات والمصاريف والمبيعات.</p>
+            </div>
+            <span class="feature-arrow">←</span>
+        </a>
+    </section>
+
+    <div class="dashboard-note">
+        <strong>نصيحة:</strong>
+        تابع بيانات الأغنام ومواعيد التطعيمات بصورة منتظمة
+        للمحافظة على تنظيم المزرعة.
+    </div>
+
+</div>

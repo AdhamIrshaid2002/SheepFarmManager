@@ -1,0 +1,94 @@
+﻿@model sheep.Models.Sale
+
+@{
+    ViewData["Title"] = "حذف فاتورة بيع";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm border-danger">
+
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-trash"></i>
+                حذف فاتورة بيع
+            </h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="alert alert-warning">
+                <strong>تنبيه!</strong>
+                هل أنت متأكد أنك تريد حذف هذه الفاتورة؟
+                لا يمكن التراجع عن الحذف.
+            </div>
+
+            <dl class="row">
+
+                <dt class="col-sm-4">رقم الفاتورة</dt>
+                <dd class="col-sm-8">@Model.InvoiceNumber</dd>
+
+                <dt class="col-sm-4">تاريخ البيع</dt>
+                <dd class="col-sm-8">
+                    @Model.CreatedAt.ToString("yyyy-MM-dd HH:mm")
+                </dd>
+
+                <dt class="col-sm-4">اسم الزبون</dt>
+                <dd class="col-sm-8">
+                    @(string.IsNullOrWhiteSpace(Model.CustomerName)
+                        ? "غير محدد"
+                        : Model.CustomerName)
+                </dd>
+
+                <dt class="col-sm-4">رقم الهاتف</dt>
+                <dd class="col-sm-8">
+                    @(string.IsNullOrWhiteSpace(Model.CustomerPhone)
+                        ? "غير محدد"
+                        : Model.CustomerPhone)
+                </dd>
+
+                <dt class="col-sm-4">البركس</dt>
+                <dd class="col-sm-8">
+                    @(Model.Barn?.Name ?? "غير محدد")
+                </dd>
+
+                <dt class="col-sm-4">إجمالي الفاتورة</dt>
+                <dd class="col-sm-8 text-danger fw-bold">
+                    @Model.TotalAmount.ToString("N2")
+                </dd>
+
+                <dt class="col-sm-4">الملاحظات</dt>
+                <dd class="col-sm-8">
+                    @(string.IsNullOrWhiteSpace(Model.Notes)
+                        ? "لا توجد ملاحظات"
+                        : Model.Notes)
+                </dd>
+
+            </dl>
+
+            <hr />
+
+            <form asp-action="Delete"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <button type="submit"
+                        class="btn btn-danger"
+                        onclick="return confirm('تأكيد نهائي: هل تريد حذف هذه الفاتورة؟');">
+                    <i class="bi bi-trash"></i>
+                    تأكيد الحذف
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-right"></i>
+                    إلغاء والعودة للمبيعات
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

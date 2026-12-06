@@ -1,0 +1,152 @@
+﻿
+@model sheep.Models.BirthRecord
+
+@{
+    ViewData["Title"] = "تسجيل ولادة جديدة";
+    var pregnantSheep = ViewBag.PregnantSheep as List<sheep.Models.Sheep>
+                        ?? new List<sheep.Models.Sheep>();
+}
+
+<div class="container mt-4" dir="rtl">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-success text-white py-3">
+            <h4 class="mb-0">🐑 تسجيل ولادة جديدة</h4>
+        </div>
+
+        <div class="card-body">
+            <form asp-controller="Sheep"
+                  asp-action="Birth"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label class="form-label">النعجة الأم</label>
+
+                    <select name="motherSheepId"
+                            class="form-select"
+                            required>
+                        <option value="">-- اختر النعجة الحامل --</option>
+
+                        @foreach (var sheep in pregnantSheep)
+                        {
+                            <option value="@sheep.Id">
+                                @sheep.TagNumber
+                                @(string.IsNullOrWhiteSpace(sheep.Name)
+                                    ? ""
+                                    : $" - {sheep.Name}")
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">تاريخ الولادة</label>
+                    <input type="date"
+                           name="birthDate"
+                           class="form-control"
+                           value="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           max="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">عدد المواليد</label>
+
+                    <select id="numberOfLambs"
+                            name="numberOfLambs"
+                            class="form-select"
+                            required>
+                        @for (int i = 1; i <= 10; i++)
+                        {
+                            <option value="@i">@i</option>
+                        }
+                    </select>
+                </div>
+
+                <div id="lambGenders" class="mb-3">
+                    <label class="form-label">جنس كل مولود</label>
+
+                    <div class="lamb-gender-row mb-2">
+                        <label class="form-label">المولود 1</label>
+                        <select name="genders"
+                                class="form-select"
+                                required>
+                            <option value="">-- اختر الجنس --</option>
+                            <option value="ذكر">ذكر</option>
+                            <option value="أنثى">أنثى</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">ملاحظات</label>
+                    <textarea name="notes"
+                              class="form-control"
+                              rows="3"
+                              maxlength="500"
+                              placeholder="أي ملاحظات عن الولادة أو المواليد"></textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">
+                        حفظ الولادة وإضافة المواليد
+                    </button>
+
+                    <a asp-controller="Sheep"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        إلغاء
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const numberInput = document.getElementById("numberOfLambs");
+        const gendersContainer = document.getElementById("lambGenders");
+
+        function updateLambGenders() {
+            const count = parseInt(numberInput.value, 10);
+            gendersContainer.innerHTML =
+                '<label class="form-label">جنس كل مولود</label>';
+
+            for (let i = 1; i <= count; i++) {
+                const row = document.createElement("div");
+                row.className = "lamb-gender-row mb-2";
+
+                const label = document.createElement("label");
+                label.className = "form-label";
+                label.textContent = "المولود " + i;
+
+                const select = document.createElement("select");
+                select.name = "genders";
+                select.className = "form-select";
+                select.required = true;
+
+                const placeholder = new Option("-- اختر الجنس --", "");
+                const male = new Option("ذكر", "ذكر");
+                const female = new Option("أنثى", "أنثى");
+
+                select.add(placeholder);
+                select.add(male);
+                select.add(female);
+
+                row.appendChild(label);
+                row.appendChild(select);
+                gendersContainer.appendChild(row);
+            }
+        }
+
+        numberInput.addEventListener("change", updateLambGenders);
+        updateLambGenders();
+    </script>
+}

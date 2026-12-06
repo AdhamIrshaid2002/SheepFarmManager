@@ -1,0 +1,416 @@
+﻿@model sheep.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "تسجيل الدخول - SheepFarmManager";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <!-- الخط العربي -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+
+            html,
+            body {
+                font-family: 'Cairo', sans-serif;
+                background-color: #F3EBDD;
+                min-height: 100vh;
+                margin: 0;
+                overflow-x: hidden;
+            }
+
+            .login-wrapper {
+                min-height: 100vh;
+                background-color: #F3EBDD;
+            }
+
+
+            .login-wrapper {
+                min-height: 100vh;
+            }
+
+            /* صورة المزرعة */
+            .farm-image-section {
+                background: linear-gradient( to right, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.2) ), url('/images/pp6.jpg') center/cover no-repeat;
+                position: relative;
+            }
+
+            /* نص الترحيب فوق الصورة */
+            .farm-overlay-text {
+                background: transparent !important;
+                backdrop-filter: none !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+
+            /* بطاقة تسجيل الدخول */
+
+            .login-card {
+                background-color: #F2F0E8;
+                border-radius: 20px;
+                box-shadow: 0 10px 30px rgba(74, 58, 35, 0.09);
+                border: 1px solid #E8DECC;
+            }
+
+
+            /* حقول الإدخال */
+
+            .form-control {
+                border-radius: 10px;
+                padding: 11px 15px;
+                border: 1px solid #DCD2C1;
+                background-color: #F2F0E8;
+                transition: all 0.3s ease;
+            }
+
+                .form-control:focus {
+                    border-color: #285943;
+                    box-shadow: 0 0 0 0.25rem rgba(40, 89, 67, 0.12);
+                    background-color: #FFFFFF;
+                }
+
+
+            .input-group-text {
+                background-color: #fbfdfc;
+                border-radius: 10px 0 0 10px;
+                border: 1px solid #ced4da;
+                color: #555;
+            }
+
+            /* زر تسجيل الدخول */
+            .btn-green-custom {
+                background-color: #1b5e20;
+                color: #fff;
+                border: none;
+                border-radius: 10px;
+                padding: 12px;
+                font-weight: 700;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 12px rgba(27, 94, 32, 0.2);
+            }
+
+                .btn-green-custom:hover {
+                    background-color: #144718;
+                    color: #fff;
+                    transform: translateY(-1px);
+                    box-shadow: 0 6px 16px rgba(27, 94, 32, 0.3);
+                }
+
+            /* شعار الخاروف */
+            .logo-box {
+                width: 80px;
+                height: 80px;
+                margin: 0 auto 15px auto;
+                border-radius: 50%;
+                border: 2px solid #1b5e20;
+                padding: 4px;
+                background: #f0f7f2;
+            }
+
+                .logo-box img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: contain;
+                    border-radius: 50%;
+                }
+
+            /* قسم طلب إنشاء حساب */
+            .account-request {
+                margin-top: 18px;
+                padding-top: 14px;
+                border-top: 1px solid #eef2f0;
+                text-align: center;
+            }
+
+            .account-divider {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 8px;
+                color: #647067;
+                font-size: 13px;
+                font-weight: 700;
+            }
+
+            .account-request-text {
+                color: #788279;
+                font-size: 12px;
+                line-height: 1.8;
+                margin-bottom: 12px;
+            }
+
+            /* أزرار التواصل */
+            .contact-link {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 9px;
+                width: 100%;
+                min-height: 42px;
+                padding: 9px 12px;
+                margin-top: 8px;
+                border-radius: 10px;
+                text-decoration: none;
+                font-family: 'Cairo', sans-serif;
+                font-size: 13px;
+                font-weight: 700;
+                transition: all 0.2s ease;
+            }
+
+            .whatsapp-link {
+                color: #216b39;
+                background-color: #edf7ef;
+                border: 1px solid #d5ead9;
+            }
+
+            .email-link {
+                color: #1b5e20;
+                background-color: #ffffff;
+                border: 1px solid #dce6de;
+            }
+
+            .contact-link:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 4px 10px rgba(27, 94, 32, 0.08);
+                color: #144718;
+            }
+
+            .contact-link i {
+                font-size: 17px;
+            }
+
+            .account-request-note {
+                display: block;
+                margin-top: 10px;
+                color: #89928b;
+                font-size: 10px;
+                line-height: 1.8;
+            }
+
+            /* تحسين عرض الهاتف */
+            @@media (max-width: 767.98px) {
+                .login-card {
+                    max-width: 440px;
+                    margin: 12px auto;
+                }
+            }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid login-wrapper">
+        <div class="row h-100 min-vh-100">
+
+            <!-- قسم بطاقة تسجيل الدخول -->
+            <div class="col-md-6 col-lg-5 d-flex align-items-center justify-content-center p-4">
+                <div class="login-card p-4 p-md-5 w-100" style="max-width: 440px;">
+
+                    <div class="text-center mb-4">
+                        <!-- شعار الخاروف -->
+                        <div class="logo-box shadow-sm">
+                            <img src="~/images/sheeps-logo.png"
+                                 alt="SheepFarmManager Logo"
+                                 onerror="this.onerror=null; this.src='https://cdn-icons-png.flaticon.com/512/3037/3037202.png';" />
+                        </div>
+
+                        <h3 class="fw-bold text-dark mb-1">تسجيل الدخول</h3>
+
+                        <span class="badge bg-success bg-opacity-10 text-success fw-semibold px-3 py-1 rounded-pill">
+                            GHANAM | غَنَم
+                        </span>
+                    </div>
+
+                    <!-- نموذج تسجيل الدخول الأصلي -->
+                    <form asp-controller="Account" asp-action="Login" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="alert alert-danger py-2 small mb-3"
+                             role="alert"></div>
+
+                        <!-- البريد الإلكتروني / اسم المستخدم -->
+                        <div class="mb-3">
+                            <label asp-for="Email"
+                                   class="form-label fw-semibold small text-secondary">
+                                البريد الإلكتروني / اسم المستخدم
+                            </label>
+
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fa-regular fa-user"></i>
+                                </span>
+
+                                <input asp-for="Email"
+                                       class="form-control"
+                                       type="email"
+                                       placeholder="أدخل البريد الإلكتروني"
+                                       autocomplete="username" />
+                            </div>
+
+                            <span asp-validation-for="Email"
+                                  class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <!-- كلمة المرور -->
+                        <div class="mb-3">
+                            <label asp-for="Password"
+                                   class="form-label fw-semibold small text-secondary">
+                                كلمة المرور
+                            </label>
+
+                            <div class="input-group">
+                                <span class="input-group-text"
+                                      id="togglePassword"
+                                      style="cursor: pointer;"
+                                      role="button"
+                                      tabindex="0"
+                                      aria-label="إظهار أو إخفاء كلمة المرور">
+                                    <i class="fa-regular fa-eye" id="eyeIcon"></i>
+                                </span>
+
+                                <input asp-for="Password"
+                                       class="form-control"
+                                       type="password"
+                                       id="passwordInput"
+                                       placeholder="••••••••"
+                                       autocomplete="current-password" />
+
+                                <span class="input-group-text" style="border-right: none;">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+                            </div>
+
+                            <span asp-validation-for="Password"
+                                  class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <!-- تذكرني ونسيت كلمة المرور -->
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input asp-for="RememberMe"
+                                       class="form-check-input"
+                                       id="rememberMeCheck" />
+
+                                <label asp-for="RememberMe"
+                                       class="form-check-label text-secondary small"
+                                       for="rememberMeCheck">
+                                    تذكرني
+                                </label>
+                            </div>
+
+                          
+                        </div>
+
+                        <input type="hidden"
+                               name="returnUrl"
+                               value="@ViewBag.ReturnUrl" />
+
+                        <!-- زر تسجيل الدخول -->
+                        <button type="submit"
+                                class="btn btn-green-custom w-100 text-white mb-2">
+                            <i class="fa-solid fa-right-to-bracket ms-2"></i>
+                            تسجيل الدخول
+                        </button>
+                    </form>
+
+                    <!-- طلب إنشاء حساب يدوي من الإدارة -->
+                    <div class="account-request">
+                        <div class="account-divider">
+                            <span>ليس لديك حساب؟</span>
+                        </div>
+
+                        <p class="account-request-text">
+                            تواصل مع الإدارة لإنشاء حسابك وتفعيل الوصول إلى النظام.
+                        </p>
+
+                        <!-- التواصل عبر WhatsApp -->
+                        <a class="contact-link whatsapp-link"
+                           href="https://wa.me/972597214092?text=مرحباً،%20أرغب%20في%20إنشاء%20حساب%20على%20نظام%20إدارة%20أغنامي."
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            طلب حساب عبر WhatsApp
+                        </a>
+
+                        <!-- التواصل عبر البريد الإلكتروني -->
+                        <a class="contact-link email-link"
+                           href="mailto:adhmarshyd1@gmail.com?subject=طلب%20إنشاء%20حساب%20في%20SheepFarmManager&body=مرحباً،%20أرغب%20في%20إنشاء%20حساب%20على%20نظام%20إدارة%20أغنامي.">
+                            <i class="fa-regular fa-envelope"></i>
+                            طلب حساب عبر البريد الإلكتروني
+                        </a>
+
+                        <div class="account-request-note">
+                            تتم مراجعة الطلبات وإنشاء الحسابات من قِبل إدارة النظام.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- صورة المزرعة والنص الترحيبي -->
+            <div class="col-md-6 col-lg-7 d-none d-md-flex farm-image-section align-items-start justify-content-center text-center p-5 pt-5">
+                <div class="farm-overlay-text p-4 p-lg-5 text-white">
+                    <h1 class="display-5 fw-bold mb-3">GHANAM | غَنَم</h1>
+
+                    <p class="lead opacity-90 mx-auto mb-0" style="max-width: 520px;">
+                        إدارة متكاملة لمزرعتك، في مكان واحد.
+                        تابع قطيعك، ونظّم إدارتك المالية، وراقب التكاثر والإنتاج،
+                        وتحكّم بمصروفاتك ومشترياتك بكل سهولة ودقة.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- سكربت إظهار وإخفاء كلمة المرور -->
+    <script>
+            const togglePassword = document.querySelector('#togglePassword');
+            const passwordInput = document.querySelector('#passwordInput');
+            const eyeIcon = document.querySelector('#eyeIcon');
+
+            function changePasswordVisibility() {
+                if (!togglePassword || !passwordInput || !eyeIcon) {
+                    return;
+                }
+
+                const isPassword = passwordInput.getAttribute('type') === 'password';
+                const type = isPassword ? 'text' : 'password';
+
+                passwordInput.setAttribute('type', type);
+
+                if (isPassword) {
+                    eyeIcon.classList.remove('fa-eye');
+                    eyeIcon.classList.add('fa-eye-slash');
+                } else {
+                    eyeIcon.classList.remove('fa-eye-slash');
+                    eyeIcon.classList.add('fa-eye');
+                }
+            }
+
+            if (togglePassword && passwordInput && eyeIcon) {
+                togglePassword.addEventListener('click', changePasswordVisibility);
+
+                togglePassword.addEventListener('keydown', function(event) {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        changePasswordVisibility();
+                    }
+                });
+            }
+    </script>
+</body>
+</html>

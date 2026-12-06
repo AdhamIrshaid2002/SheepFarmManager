@@ -1,0 +1,43 @@
+
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+    background-color: #F3EBDD;
+}
+main,
+.main-content {
+    background-color: #F3EBDD;
+}
+
+
+   
+
+.welcome-banner-content {
+    position: relative;
+    z-index: 1;
+    color: white;
+    max-width: 650px;
+}
+
+    .welcome-banner-content h2 {
+        font-size: 30px;
+        font-weight: 700;
+        margin-bottom: 14px;
+    }
+
+    .welcome-banner-content p {
+        font-size: 17px;
+        line-height: 1.9;
+        margin-bottom: 0;
+    }

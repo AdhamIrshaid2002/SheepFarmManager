@@ -1,0 +1,37 @@
+﻿@model sheep.Models.Sheep
+
+@{
+    ViewData["Title"] = "حذف الخروف";
+}
+
+<h2>حذف الخروف</h2>
+
+<div class="alert alert-warning">
+    هل أنت متأكد أنك تريد حذف هذا الخروف؟ لا يمكن التراجع عن الحذف.
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">الرقم التعريفي</dt>
+    <dd class="col-sm-9">@Model.TagNumber</dd>
+
+    <dt class="col-sm-3">الاسم</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+
+    <dt class="col-sm-3">الجنس</dt>
+    <dd class="col-sm-9">@Model.Gender</dd>
+
+    <dt class="col-sm-3">الحالة الصحية</dt>
+    <dd class="col-sm-9">@Model.HealthStatus</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    @Html.AntiForgeryToken()
+
+    <button type="submit" class="btn btn-danger">
+        نعم، احذف الخروف
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        إلغاء
+    </a>
+</form>

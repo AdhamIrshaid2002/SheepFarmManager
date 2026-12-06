@@ -1,0 +1,102 @@
+﻿```cshtml
+@model IEnumerable<sheep.Data.ApplicationUser>
+
+@{
+    ViewData["Title"] = "الموظفون";
+}
+
+<div class="container mt-4" dir="rtl">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>إدارة الموظفين</h2>
+
+        <a asp-controller="Employees"
+           asp-action="Create"
+           class="btn btn-success">
+            إضافة موظف جديد
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>الاسم الكامل</th>
+                    <th>البريد الإلكتروني</th>
+                    <th>البركس</th>
+                    <th>حالة الحساب</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.Any())
+                {
+                    @foreach (var employee in Model)
+                    {
+                        <tr>
+                            <td>@employee.FullName</td>
+
+                            <td>@employee.Email</td>
+
+                            <td>
+                                @if (employee.Barn != null)
+                                {
+                                    <span class="badge bg-info text-dark">
+                                        @employee.Barn.Name
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        لم يتم تعيين بركس
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <span class="badge bg-success">
+                                    موظف
+                                </span>
+                            </td>
+
+                            <td>
+                                <a asp-controller="Employees"
+                                   asp-action="ChangePassword"
+                                   asp-route-id="@employee.Id"
+                                   class="btn btn-warning btn-sm">
+                                    تغيير كلمة المرور
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center">
+                            لا يوجد موظفون مسجلون حتى الآن.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        العودة إلى لوحة التحكم
+    </a>
+
+</div>
+```

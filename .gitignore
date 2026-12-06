@@ -1,0 +1,17 @@
+﻿
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Database connection settings
+appsettings.json
+appsettings.Development.json
+
+# Local database files
+*.mdf
+*.ldf
+*.db
+*.sqlite

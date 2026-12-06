@@ -1,0 +1,151 @@
+﻿@model IEnumerable<sheep.Models.Sale>
+
+@{
+    ViewData["Title"] = "المبيعات";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <h2>
+            <i class="bi bi-receipt"></i>
+            إدارة المبيعات
+        </h2>
+
+        <div>
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i>
+                إضافة مبيعة جديدة
+            </a>
+
+            <a asp-controller="Financial"
+               asp-action="Index"
+               class="btn btn-secondary">
+                <i class="bi bi-cash-stack"></i>
+                الحركة المالية
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["Success"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            @TempData["Error"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-light">
+            <strong>فواتير البيع</strong>
+        </div>
+
+        <div class="card-body">
+
+            @if (Model == null || !Model.Any())
+            {
+                <div class="alert alert-info text-center mb-0">
+                    لا توجد مبيعات مسجلة حتى الآن.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle text-center">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>رقم الفاتورة</th>
+                                <th>تاريخ البيع</th>
+                                <th>اسم الزبون</th>
+                                <th>رقم الهاتف</th>
+                                <th>البركس</th>
+                                <th>الإجمالي</th>
+                                <th style="min-width: 180px;">الإجراءات</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.InvoiceNumber</td>
+
+                                    <td>
+                                        @item.CreatedAt.ToString("yyyy-MM-dd HH:mm")
+                                    </td>
+
+                                    <td>
+                                        @(string.IsNullOrWhiteSpace(item.CustomerName)
+                                            ? "—"
+                                            : item.CustomerName)
+                                    </td>
+
+                                    <td>
+                                        @(string.IsNullOrWhiteSpace(item.CustomerPhone)
+                                            ? "—"
+                                            : item.CustomerPhone)
+                                    </td>
+
+                                    <td>@(item.Barn?.Name ?? "—")</td>
+
+                                    <td class="fw-bold text-success">
+                                        @item.TotalAmount.ToString("N2")
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-2 flex-wrap">
+
+                                            <a asp-action="Edit"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-warning">
+                                                <i class="bi bi-pencil-square"></i>
+                                                تعديل
+                                            </a>
+
+                                            <a asp-action="Delete"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-danger">
+                                                <i class="bi bi-trash"></i>
+                                                حذف
+                                            </a>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                        <tfoot>
+                            <tr class="table-light">
+                                <th colspan="5" class="text-end">
+                                    إجمالي المبيعات المعروضة
+                                </th>
+
+                                <th class="text-success">
+                                    @Model.Sum(s => s.TotalAmount).ToString("N2")
+                                </th>
+
+                                <th></th>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+                </div>
+            }
+
+        </div>
+    </div>
+
+   
+</div>

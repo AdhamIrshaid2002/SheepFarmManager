@@ -1,0 +1,110 @@
+﻿@model sheep.Models.Sheep
+
+@{
+    ViewData["Title"] = "تعديل بيانات الخروف";
+}
+
+<h2>تعديل بيانات الخروف</h2>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="TagNumber" class="form-label">
+            الرقم التعريفي
+        </label>
+        <input asp-for="TagNumber" class="form-control" />
+        <span asp-validation-for="TagNumber"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">اسم الخروف</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Gender" class="form-label">الجنس</label>
+        <select asp-for="Gender" class="form-select">
+            <option value="">-- اختر الجنس --</option>
+            <option value="ذكر">ذكر</option>
+            <option value="أنثى">أنثى</option>
+        </select>
+        <span asp-validation-for="Gender"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DateOfBirth" class="form-label">
+            تاريخ الميلاد
+        </label>
+        <input asp-for="DateOfBirth" type="date"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PurchaseDate" class="form-label">
+            تاريخ الشراء
+        </label>
+        <input asp-for="PurchaseDate" type="date"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PurchasePrice" class="form-label">
+            سعر الشراء
+        </label>
+        <input asp-for="PurchasePrice" type="number"
+               step="0.01" class="form-control" />
+        <span asp-validation-for="PurchasePrice"
+              class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="IsPregnant" class="form-check-input" />
+        <label asp-for="IsPregnant" class="form-check-label">
+            الخروف حامل
+        </label>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PregnancyStartDate" class="form-label">
+            تاريخ بداية الحمل
+        </label>
+        <input asp-for="PregnancyStartDate" type="date"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="HealthStatus" class="form-label">
+            الحالة الصحية
+        </label>
+        <input asp-for="HealthStatus" class="form-control" />
+        <span asp-validation-for="HealthStatus"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label">ملاحظات</label>
+        <textarea asp-for="Notes" class="form-control"></textarea>
+        <span asp-validation-for="Notes"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        حفظ التعديلات
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        رجوع
+    </a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,161 @@
+﻿@model IEnumerable<sheep.Models.ScheduleAlertViewModel>
+
+@{
+    ViewData["Title"] = "التنبيهات والمواعيد";
+
+    var alerts = Model.ToList();
+
+    var overdueCount = alerts.Count(a => a.DaysRemaining < 0);
+    var todayCount = alerts.Count(a => a.DaysRemaining == 0);
+    var upcomingCount = alerts.Count(a =>
+        a.DaysRemaining > 0 && a.DaysRemaining <= 7);
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+        <h2>التنبيهات والمواعيد</h2>
+
+       
+       
+    </div>
+
+    <div class="alert alert-info">
+        تعرض هذه الصفحة مواعيد لقاح تثبيت الحمل بعد 90 يومًا،
+        والولادة المتوقعة بعد 150 يومًا من بداية الحمل.
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card border-danger h-100">
+                <div class="card-body">
+                    <h5 class="card-title">مواعيد متأخرة</h5>
+                    <h2 class="text-danger">@overdueCount</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-warning h-100">
+                <div class="card-body">
+                    <h5 class="card-title">مستحقة اليوم</h5>
+                    <h2 class="text-warning">@todayCount</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-primary h-100">
+                <div class="card-body">
+                    <h5 class="card-title">خلال 7 أيام</h5>
+                    <h2 class="text-primary">@upcomingCount</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    @if (!alerts.Any())
+    {
+        <div class="alert alert-secondary">
+            لا توجد مواعيد حاليًا؛ تأكد من تسجيل بداية الحمل للأغنام الحوامل.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover align-middle text-center">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>رقم الخروف</th>
+                        <th>الاسم</th>
+                        <th>نوع الموعد</th>
+                        <th>تاريخ الاستحقاق</th>
+                        <th>الوقت المتبقي</th>
+                        <th>الحالة</th>
+                        <th>الإجراء</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in alerts)
+                    {
+                        <tr>
+                            <td>@item.TagNumber</td>
+
+                            <td>
+                                @(string.IsNullOrWhiteSpace(item.SheepName)
+                                    ? "—"
+                                    : item.SheepName)
+                            </td>
+
+                            <td>@item.AlertType</td>
+
+                            <td>@item.DueDate.ToString("yyyy-MM-dd")</td>
+
+                            <td>
+                                @if (item.DaysRemaining < 0)
+                                {
+                                    <span>
+                                        متأخر @Math.Abs(item.DaysRemaining) يوم
+                                    </span>
+                                }
+                                else if (item.DaysRemaining == 0)
+                                {
+                                    <span>اليوم</span>
+                                }
+                                else
+                                {
+                                    <span>
+                                        @item.DaysRemaining يوم
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (item.Status == "متأخر")
+                                {
+                                    <span class="badge bg-danger">
+                                        متأخر
+                                    </span>
+                                }
+                                else if (item.Status == "مستحق اليوم")
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        مستحق اليوم
+                                    </span>
+                                }
+                                else if (item.Status == "قريب")
+                                {
+                                    <span class="badge bg-primary">
+                                        قريب
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        قادم
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <a asp-controller="Pregnancy"
+                                   asp-action="Edit"
+                                   asp-route-id="@item.SheepId"
+                                   class="btn btn-sm btn-outline-primary">
+                                    تفاصيل الحمل
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+
+   
+</div>

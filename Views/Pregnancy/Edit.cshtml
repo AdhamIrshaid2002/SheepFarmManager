@@ -1,0 +1,147 @@
+﻿@model sheep.Models.PregnancyEditViewModel
+
+@{
+    ViewData["Title"] = "تسجيل الحمل";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">تسجيل الحمل ومتابعة الولادة</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <div class="mb-3">
+                <label class="form-label">الرقم التعريفي</label>
+                <input class="form-control"
+                       value="@Model.TagNumber"
+                       readonly />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">اسم الخروف</label>
+                <input class="form-control"
+                       value="@(Model.Name ?? "—")"
+                       readonly />
+            </div>
+
+            <form asp-controller="Pregnancy"
+                  asp-action="Edit"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="form-check mb-3">
+                    <input asp-for="IsPregnant"
+                           class="form-check-input"
+                           id="isPregnant" />
+
+                    <label asp-for="IsPregnant"
+                           class="form-check-label">
+                        الخروف حامل
+                    </label>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PregnancyStartDate"
+                           class="form-label">
+                        تاريخ بداية الحمل
+                    </label>
+
+                    <input asp-for="PregnancyStartDate"
+                           type="date"
+                           class="form-control"
+                           id="pregnancyStartDate" />
+
+                    <span asp-validation-for="PregnancyStartDate"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="alert alert-info">
+                    موعد الولادة المتوقع:
+                    <strong id="expectedBirthDate">—</strong>
+                    <div id="remainingDays" class="mt-1"></div>
+                    <small>
+                        يتم الحساب تقديريًا على أساس 150 يومًا.
+                    </small>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    حفظ البيانات
+                </button>
+
+                <a asp-controller="Pregnancy"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                    رجوع
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const pregnantInput = document.getElementById('isPregnant');
+        const startDateInput = document.getElementById('pregnancyStartDate');
+        const expectedDateElement = document.getElementById('expectedBirthDate');
+        const remainingElement = document.getElementById('remainingDays');
+
+        function updateExpectedBirthDate() {
+            if (!pregnantInput.checked || !startDateInput.value) {
+                expectedDateElement.textContent = '—';
+                remainingElement.textContent = '';
+                return;
+            }
+
+            const parts = startDateInput.value.split('-').map(Number);
+
+            const startDate = new Date(
+                Date.UTC(parts[0], parts[1] - 1, parts[2])
+            );
+
+            startDate.setUTCDate(startDate.getUTCDate() + 150);
+
+            const year = startDate.getUTCFullYear();
+            const month = String(startDate.getUTCMonth() + 1).padStart(2, '0');
+            const day = String(startDate.getUTCDate()).padStart(2, '0');
+
+            expectedDateElement.textContent = `${year}-${month}-${day}`;
+
+            const today = new Date();
+            const todayUtc = Date.UTC(
+                today.getFullYear(),
+                today.getMonth(),
+                today.getDate()
+            );
+
+            const days = Math.round(
+                (startDate.getTime() - todayUtc) / 86400000
+            );
+
+            if (days > 0) {
+                remainingElement.textContent = `متبقي ${days} يوم`;
+            } else if (days === 0) {
+                remainingElement.textContent = 'موعد الولادة المتوقع اليوم';
+            } else {
+                remainingElement.textContent =
+                    `تجاوز الموعد المتوقع بـ ${Math.abs(days)} يوم`;
+            }
+        }
+
+        pregnantInput.addEventListener('change', updateExpectedBirthDate);
+        startDateInput.addEventListener('input', updateExpectedBirthDate);
+
+        updateExpectedBirthDate();
+    </script>
+}

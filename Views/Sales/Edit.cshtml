@@ -1,0 +1,95 @@
+﻿@model sheep.Models.Sale
+
+@{
+    ViewData["Title"] = "تعديل فاتورة بيع";
+}
+
+<h2>تعديل فاتورة البيع</h2>
+
+<form asp-action="Edit" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label class="form-label">رقم الفاتورة</label>
+        <input class="form-control"
+               value="@Model.InvoiceNumber"
+               readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">اسم الزبون</label>
+        <input name="customerName"
+               class="form-control"
+               maxlength="150"
+               value="@Model.CustomerName" />
+        @Html.ValidationMessage(
+            "customerName", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">رقم الهاتف</label>
+        <input name="customerPhone"
+               class="form-control"
+               maxlength="30"
+               value="@Model.CustomerPhone" />
+        @Html.ValidationMessage(
+            "customerPhone", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">تاريخ البيع</label>
+        <input type="datetime-local"
+               name="createdAt"
+               class="form-control"
+               value="@Model.CreatedAt.ToString("yyyy-MM-ddTHH:mm")"
+               required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">إجمالي الفاتورة</label>
+        <input class="form-control"
+               value="@Model.TotalAmount.ToString("0.00")"
+               readonly />
+        <small class="text-muted">
+            تعديل إجمالي الفاتورة وبنودها يحتاج صفحة مخصصة للبنود.
+        </small>
+    </div>
+
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="mb-3">
+            <label class="form-label">البركس</label>
+            <select name="barnId"
+                    asp-items="ViewBag.Barns"
+                    class="form-select"
+                    required>
+                <option value="">اختر البركس</option>
+            </select>
+            @Html.ValidationMessage(
+                "barnId", new { @class = "text-danger" })
+        </div>
+    }
+
+    <div class="mb-3">
+        <label class="form-label">ملاحظات / وصف المبيعة</label>
+        <textarea name="notes"
+                  class="form-control"
+                  maxlength="500"
+                  rows="3">@Model.Notes</textarea>
+        @Html.ValidationMessage(
+            "notes", new { @class = "text-danger" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        حفظ التعديلات
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        رجوع
+    </a>
+</form>

@@ -1,0 +1,137 @@
+﻿
+@model IEnumerable<sheep.Models.FarmExpense>
+
+@{
+    ViewData["Title"] = "المصاريف والفواتير";
+    bool isAdmin = User.IsInRole("Admin");
+}
+
+<div class="container mt-4" dir="rtl">
+
+    <h2 class="mb-4">المصاريف والفواتير</h2>
+
+    <div class="mb-3">
+        <a asp-action="Create" class="btn btn-success">
+            إضافة فاتورة جديدة
+        </a>
+    </div>
+
+    
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>النوع</th>
+                    <th>العنوان</th>
+
+                    @if (isAdmin)
+                    {
+                        <th>البركس</th>
+                    }
+
+                    <th>رقم الفاتورة</th>
+                    <th>التاريخ</th>
+                    <th>القيمة</th>
+                    <th>المدفوع</th>
+                    <th>المتبقي</th>
+                    <th>الحالة</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Category</td>
+                            <td>@item.Title</td>
+
+                            @if (isAdmin)
+                            {
+                                <td>
+                                    @(item.Barn?.Name ?? "مصروف عام")
+                                </td>
+                            }
+
+                            <td>
+                                @(string.IsNullOrWhiteSpace(item.InvoiceNumber)
+                                    ? "-"
+                                    : item.InvoiceNumber)
+                            </td>
+
+                            <td>@item.ExpenseDate.ToString("yyyy-MM-dd")</td>
+
+                            <td>@item.Amount.ToString("N2")</td>
+
+                            <td>@item.PaidAmount.ToString("N2")</td>
+
+                            <td>
+                                <span class="@(item.RemainingAmount > 0 ? "text-danger fw-bold" : "text-success")">
+                                    @item.RemainingAmount.ToString("N2")
+                                </span>
+                            </td>
+
+                            <td>
+                                @if (item.PaymentStatus == "مدفوع")
+                                {
+                                    <span class="badge bg-success">
+                                        @item.PaymentStatus
+                                    </span>
+                                }
+                                else if (item.PaymentStatus == "مدفوع جزئيًا")
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        @item.PaymentStatus
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">
+                                        @item.PaymentStatus
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-sm btn-primary mb-1">
+                                    تعديل
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-sm btn-danger mb-1">
+                                    حذف
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="@(isAdmin ? 10 : 9)" class="text-muted py-4">
+                            لا توجد فواتير مسجلة حتى الآن.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+
+   
+
+</div>

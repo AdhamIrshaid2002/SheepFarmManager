@@ -1,0 +1,88 @@
+﻿@model sheep.Models.VaccinationCreateViewModel
+
+@{
+    ViewData["Title"] = "تسجيل لقاح جديد";
+}
+
+<div class="container mt-4" dir="rtl">
+    <h2>تسجيل لقاح جديد</h2>
+    <hr />
+
+    <form asp-controller="Vaccinations"
+          asp-action="Create"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="SheepId" class="form-label">
+                اختيار الخروف
+            </label>
+
+            <select asp-for="SheepId"
+                    asp-items="ViewBag.SheepList"
+                    class="form-select">
+                <option value="">-- اختر الخروف --</option>
+            </select>
+
+            <span asp-validation-for="SheepId"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="VaccineName" class="form-label">
+                اسم اللقاح
+            </label>
+
+            <input asp-for="VaccineName" class="form-control" />
+
+            <span asp-validation-for="VaccineName"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="AdministeredDate" class="form-label">
+                تاريخ إعطاء اللقاح
+            </label>
+
+            <input asp-for="AdministeredDate"
+                   type="date"
+                   class="form-control" />
+
+            <span asp-validation-for="AdministeredDate"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Notes" class="form-label">
+                ملاحظات
+            </label>
+
+            <textarea asp-for="Notes"
+                      class="form-control"
+                      rows="3"></textarea>
+
+            <span asp-validation-for="Notes"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            حفظ اللقاح
+        </button>
+
+        <a asp-controller="Vaccinations"
+           asp-action="Index"
+           class="btn btn-secondary">
+            رجوع
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

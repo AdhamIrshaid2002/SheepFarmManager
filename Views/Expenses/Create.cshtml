@@ -1,0 +1,127 @@
+﻿@model sheep.Models.FarmExpense
+
+@{
+    ViewData["Title"] = "إضافة مصروف";
+}
+
+<div class="container mt-4" dir="rtl">
+    <h2>إضافة فاتورة أو مصروف</h2>
+    <hr />
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3"></div>
+
+        @* اختيار البركس للمدير فقط *@
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="mb-3">
+                <label asp-for="BarnId" class="form-label">
+                    البركس المرتبط بالمصروف
+                </label>
+
+                <select asp-for="BarnId"
+                        class="form-select"
+                        asp-items="@(ViewBag.Barns as SelectList)">
+                    <option value="">مصروف عام (بدون بركس)</option>
+                </select>
+
+                <span asp-validation-for="BarnId"
+                      class="text-danger"></span>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                سيتم ربط المصروف ببركسك تلقائيًا.
+            </div>
+        }
+
+        <div class="mb-3">
+            <label asp-for="Category" class="form-label"></label>
+            <select asp-for="Category" class="form-select">
+                <option value="">-- اختر النوع --</option>
+                <option value="كهرباء">كهرباء</option>
+                <option value="ماء">ماء</option>
+                <option value="أعلاف">أعلاف</option>
+                <option value="أدوية">أدوية</option>
+                <option value="أجور">أجور</option>
+                <option value="صيانة">صيانة</option>
+                <option value="أخرى">أخرى</option>
+            </select>
+            <span asp-validation-for="Category"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Supplier" class="form-label"></label>
+            <input asp-for="Supplier" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="InvoiceNumber" class="form-label"></label>
+            <input asp-for="InvoiceNumber" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Amount" class="form-label"></label>
+            <input asp-for="Amount"
+                   type="number" step="0.01" min="0.01"
+                   class="form-control" />
+            <span asp-validation-for="Amount"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PaidAmount" class="form-label"></label>
+            <input asp-for="PaidAmount"
+                   type="number" step="0.01" min="0"
+                   class="form-control" />
+            <span asp-validation-for="PaidAmount"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ExpenseDate" class="form-label"></label>
+            <input asp-for="ExpenseDate"
+                   type="date" class="form-control" />
+            <span asp-validation-for="ExpenseDate"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DueDate" class="form-label"></label>
+            <input asp-for="DueDate"
+                   type="date" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Notes" class="form-label"></label>
+            <textarea asp-for="Notes"
+                      class="form-control" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            حفظ المصروف
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            رجوع
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

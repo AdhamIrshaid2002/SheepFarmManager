@@ -1,0 +1,125 @@
+﻿@model sheep.Models.Sheep
+
+@{
+    ViewData["Title"] = "إضافة خروف";
+}
+
+<div class="container mt-4" style="max-width: 750px;">
+
+    <h2 class="mb-4 text-center">إضافة خروف جديد</h2>
+
+    <form asp-controller="Sheep"
+          asp-action="Create"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="alert alert-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="TagNumber" class="form-label">
+                الرقم التعريفي للخروف
+            </label>
+            <input asp-for="TagNumber" class="form-control"
+                   placeholder="مثال: SH-001" />
+            <span asp-validation-for="TagNumber"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">
+                اسم الخروف (اختياري)
+            </label>
+            <input asp-for="Name" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Gender" class="form-label">الجنس</label>
+            <select asp-for="Gender" class="form-select">
+                <option value="">-- اختر الجنس --</option>
+                <option value="ذكر">ذكر</option>
+                <option value="أنثى">أنثى</option>
+            </select>
+            <span asp-validation-for="Gender"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DateOfBirth" class="form-label">
+                تاريخ الولادة
+            </label>
+            <input asp-for="DateOfBirth" type="date"
+                   class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PurchaseDate" class="form-label">
+                تاريخ الشراء
+            </label>
+            <input asp-for="PurchaseDate" type="date"
+                   class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PurchasePrice" class="form-label">
+                سعر الشراء
+            </label>
+            <input asp-for="PurchasePrice" type="number"
+                   step="0.01" min="0" class="form-control" />
+            <span asp-validation-for="PurchasePrice"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="IsPregnant"
+                   class="form-check-input" />
+            <label asp-for="IsPregnant"
+                   class="form-check-label">
+                النعجة حامل
+            </label>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PregnancyStartDate" class="form-label">
+                تاريخ بداية الحمل (إن وجد)
+            </label>
+            <input asp-for="PregnancyStartDate" type="date"
+                   class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="HealthStatus" class="form-label">
+                الحالة الصحية
+            </label>
+            <select asp-for="HealthStatus" class="form-select">
+                <option value="سليم">سليم</option>
+                <option value="مريض">مريض</option>
+                <option value="تحت العلاج">تحت العلاج</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Notes" class="form-label">
+                ملاحظات
+            </label>
+            <textarea asp-for="Notes" class="form-control"
+                      rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">
+            حفظ الخروف
+        </button>
+
+        <a asp-controller="Sheep"
+           asp-action="Index"
+           class="btn btn-outline-secondary w-100 mt-2">
+            العودة إلى قائمة الأغنام
+        </a>
+
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
